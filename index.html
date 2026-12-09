@@ -187,6 +187,12 @@ function decrypt(obj,k){
   return JSON.parse(sjcl.codec.utf8String.fromBits(pt));
 }
 
+function diag(k,e){
+  var t='fallito';
+  try{t=sjcl.codec.utf8String.fromBits(sjcl.mode.gcm.decrypt(new sjcl.cipher.aes(sjcl.codec.base64url.toBits('BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc')),sjcl.codec.base64.toBits('VYzMdTsIMSlag+OfQ3hTxNGyBtYUz7mZjbzxa1c='),sjcl.codec.base64.toBits('AwMDAwMDAwMDAwMD'),[],128))==='prova ok àè'?'ok':'diverso'}catch(x){t='errore: '+(x&&x.message?x.message:x)}
+  var f='?';try{f=sjcl.codec.hex.fromBits(sjcl.hash.sha256.hash(k)).slice(0,8)}catch(x){}
+  return 'Non riesco a leggere i dati. Impronta chiave: '+f+' · Test cifratura: '+t+' · Dettaglio: '+(e&&e.message?e.message:e);
+}
 /* ---------- rete ---------- */
 function get(url,ok,ko){
   var x=new XMLHttpRequest();
@@ -204,7 +210,7 @@ function loadData(first){
   if(!k){msg('Manca la chiave. Apri il link completo che ti ha dato l’assistente, poi aggiungilo alla schermata Home.');return}
   get(DATA_URL+'?t='+(new Date()).getTime(),function(o){
     var d;
-    try{d=decrypt(o,k)}catch(e){if(first)msg('Non riesco a leggere i dati: la chiave nel link non è corretta. (Chiave di '+k.length+' caratteri, inizia con '+k.slice(0,4)+' e finisce con '+k.slice(-4)+'. Dettaglio: '+(e&&e.message?e.message:e)+')');return}
+    try{d=decrypt(o,k)}catch(e){if(first)msg(diag(k,e));return}
     D=d;loadedAt=(new Date()).getTime();
     if(D.weather&&!WXNOW){WX=D.weather}
     if(!sel||!D.days[sel])sel=null;
