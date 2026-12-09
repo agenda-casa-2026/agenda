@@ -26,35 +26,51 @@ h1{font-size:34px;line-height:1.15;font-weight:500;color:#1F5C3F;white-space:now
 .day{cursor:pointer;display:inline-block;vertical-align:top;width:72px;height:60px;margin-right:8px;border:1px solid #D5DFD3;background:#fff;border-radius:12px;text-align:center;padding-top:6px;position:relative}
 .day .wd{font-size:12px;color:#5A6C61;text-transform:uppercase;letter-spacing:.06em}
 .day .n{font-size:22px;font-weight:500;line-height:1.2}
-.day .dots{position:absolute;left:0;right:0;bottom:5px;height:6px;line-height:6px}
-.dot{display:inline-block;width:6px;height:6px;border-radius:3px;background:#1F5C3F;margin:0 1px;vertical-align:top}
-.dot.ck{background:#A62033}
+.day .dots{position:absolute;left:0;right:0;bottom:4px;height:8px;line-height:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#9AA89F;margin:0 1px;vertical-align:top}
+.dot.ck{background:transparent;border:2px solid #A62033}
 .day.today .wd{color:#A62033;font-weight:bold}
 .day.sel{background:#A62033;border-color:#A62033;color:#fff}
 .day.sel .wd{color:#fff}
-.day.sel .dot{background:#fff}
+.day.sel .dot{-webkit-box-shadow:0 0 0 1px #fff;box-shadow:0 0 0 1px #fff}
+.day.sel .dot.ck{border-color:#fff;-webkit-box-shadow:none;box-shadow:none}
 .banner{display:none;background:#F8DDE0;color:#A62033;padding:8px 14px;border-radius:12px;margin-bottom:10px;font-size:15px}
 .head{background:#174A33;color:#fff;border-top:3px solid #C9972F;border-radius:14px;padding:12px 18px;font-size:20px;line-height:1.35;margin-bottom:12px}
 .cols{position:relative}
 .col{position:absolute;top:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .colL{left:0;width:57%}
 .colR{right:0;width:41%}
-.card{background:#fff;border:1px solid #D5DFD3;border-radius:14px;padding:12px 16px;margin-bottom:12px}
-h2{font-size:17px;font-weight:bold;margin-bottom:6px}
-.ev{padding:9px 0 9px 92px;border-top:1px solid #D5DFD3;position:relative;min-height:40px}
+.card{background:#fff;border:2px solid #D5DFD3;border-radius:14px;padding:12px 16px;margin-bottom:12px;overflow:hidden}
+h2{font-size:17px;font-weight:bold;margin:-12px -16px 8px;padding:7px 16px}
+.s-day{border-color:#9CC8AA}.s-day h2{background:#D5EADB;color:#1F5C3F}
+.s-wx{border-color:#A3C6E0}.s-wx h2{background:#D8E9F5;color:#1D5F8A}
+.s-td{border-color:#E3A3AB}.s-td h2{background:#F6DADD;color:#A62033}
+.s-sg{border-color:#E0C77E}.s-sg h2{background:#F6E8C3;color:#7A5A12}
+.s-mail{border-color:#B6C4CB}.s-mail h2{background:#E2E8EB;color:#3F5560}
+.s-gap{border-color:#D3C3A6}.s-gap h2{background:#EFE6D8;color:#6B5A3E}
+.ev{padding:9px 0 9px 108px;border-top:1px solid #D5DFD3;position:relative;min-height:40px}
 .ev.first{border-top:0}
-.ev .time{position:absolute;left:0;top:10px;width:86px;color:#5A6C61;font-size:15px;font-weight:500}
+.ev .time{position:absolute;left:22px;top:10px;width:84px;color:#5A6C61;font-size:15px;font-weight:500}
 .ev strong{font-weight:bold;font-size:18px}
 .ev.past{opacity:.45}
 .ev.now strong{color:#A62033}
 .meta{display:block;color:#5A6C61;font-size:14px}
-.tag{display:inline-block;font-size:12px;font-weight:bold;padding:1px 8px;border-radius:10px;margin:4px 6px 0 0;white-space:nowrap}
-.tag.ok{background:#DAEBDC;color:#1F5C3F}
-.tag.sg{background:#F6E8C3;color:#7A5A12}
-.tag.ck{background:#F8DDE0;color:#A62033}
-.tag.rt{background:#E8EEE7;color:#4E6055}
-.who{display:inline-block;font-size:12px;color:#5A6C61;border:1px solid #D5DFD3;border-radius:10px;padding:0 8px;margin-top:4px}
-.item{padding:8px 0;border-top:1px solid #D5DFD3}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin:4px 6px 0 0;white-space:nowrap;color:#5A6C61;border:1px solid #C4CFC6;background:#fff}
+.tag.sg{font-style:italic}
+.tag.ck{border:1px dashed #5A6C61;color:#18271F;font-weight:bold}
+.pc{display:inline-block;font-size:12px;font-weight:bold;padding:1px 9px;border-radius:10px;margin:4px 6px 0 0;white-space:nowrap;border:1px solid #C4CFC6}
+.pc.na{background:#fff;color:#5A6C61;font-weight:normal;border-style:dashed}
+.bars{position:absolute;left:0;top:8px;bottom:8px;width:20px}
+.bar{display:block;float:left;width:5px;height:100%;margin-right:2px;border-radius:3px;background:#D5DFD3}
+.dot.jes,.bar.jes{background:#9C27B0}.pc.jes{background:#F3E1F7;color:#6A1B7A;border-color:#D9B0E4}
+.dot.pf,.bar.pf{background:#1E6FD0}.pc.pf{background:#DCEAFA;color:#0F4C94;border-color:#A9C9EE}
+.dot.ame,.bar.ame{background:#0E9AA7}.pc.ame{background:#D6F0F2;color:#0A6670;border-color:#9BD3D8}
+.dot.mar,.bar.mar{background:#D6336C}.pc.mar{background:#FBE0EA;color:#A3204F;border-color:#EDA9C1}
+.dot.ces,.bar.ces{background:#8D5524}.pc.ces{background:#F1E3D4;color:#6B3F14;border-color:#D9BC9D}
+.dot.car,.bar.car{background:#E8710A}.pc.car{background:#FDE6CF;color:#9A4A00;border-color:#F0BE8A}
+.dot.all,.bar.all{background:#546E7A}.pc.all{background:#E3E9EC;color:#37474F;border-color:#B7C4CA}
+.item{padding:8px 0 8px 26px;border-top:1px solid #D5DFD3;position:relative}
+.item.nb{padding-left:0}
 .item.first{border-top:0}
 .item.done .t{text-decoration:line-through;color:#5A6C61}
 .group{font-size:12px;font-weight:bold;color:#5A6C61;text-transform:uppercase;letter-spacing:.06em;margin:8px 0 2px}
@@ -66,7 +82,8 @@ h2{font-size:17px;font-weight:bold;margin-bottom:6px}
 .wxd .nums{display:block;font-size:16px;font-weight:bold;margin-top:12px;white-space:nowrap}
 .wxd svg{position:absolute;right:6px;top:6px;width:26px;height:26px;color:#1F5C3F}
 .wxd .rain{display:block;font-size:12px;color:#5A6C61;white-space:nowrap}
-.foot{position:fixed;left:16px;right:16px;bottom:4px;font-size:12px;color:#5A6C61;text-align:right}
+.foot{position:fixed;left:16px;right:16px;bottom:4px;height:16px;line-height:16px;font-size:12px;color:#5A6C61;text-align:right}
+.leg{float:left;text-align:left}.lg{display:inline-block;margin-right:12px}.lg .dot{margin:0 4px 0 0;vertical-align:-1px}
 .msg{padding:60px 40px;font-size:22px;text-align:center;color:#5A6C61}
 /* notte */
 body.night{background:#0E1913;color:#C9D6CC}
@@ -79,12 +96,25 @@ body.night .head{background:#1E5238}
 body.night .day.sel{background:#C73A50;border-color:#C73A50}
 body.night .wxd .in{background:#1F3226}
 body.night .wxd svg{color:#86D6A6}
-body.night .dot{background:#86D6A6}
-body.night .dot.ck{background:#FF8E9B}
-body.night .tag.ok{background:#1B3B2A;color:#92E0B0}
-body.night .tag.sg{background:#3B3012;color:#F2CE79}
-body.night .tag.ck{background:#4B1E28;color:#FF9DAA}
-body.night .tag.rt{background:#22362B;color:#BBCDC0}
+body.night .dot{background:#6F8579}
+body.night .dot.ck{background:transparent;border-color:#FF8E9B}
+body.night .bar{background:#2C4234}
+body.night .tag{background:#16251C;border-color:#3C5546;color:#8FA597}
+body.night .tag.ck{border-color:#8FA597;color:#E7EFE9}
+body.night .pc.na{background:#16251C;color:#8FA597;border-color:#3C5546}
+body.night .dot.jes,body.night .bar.jes{background:#C77DDA}body.night .pc.jes{background:#3B2147;color:#E6BDF2;border-color:#62367A}
+body.night .dot.pf,body.night .bar.pf{background:#5EA5F0}body.night .pc.pf{background:#1B3350;color:#A9CFFA;border-color:#2E5A8C}
+body.night .dot.ame,body.night .bar.ame{background:#3CC6D4}body.night .pc.ame{background:#12383C;color:#8FE0E8;border-color:#1F6A72}
+body.night .dot.mar,body.night .bar.mar{background:#F06C9B}body.night .pc.mar{background:#4A1F33;color:#F7B3CD;border-color:#7D3556}
+body.night .dot.ces,body.night .bar.ces{background:#C98B52}body.night .pc.ces{background:#3E2C1A;color:#E6C29A;border-color:#6D4E2F}
+body.night .dot.car,body.night .bar.car{background:#F59A3E}body.night .pc.car{background:#4A2D10;color:#F8C48F;border-color:#7E5020}
+body.night .dot.all,body.night .bar.all{background:#8FA9B5}body.night .pc.all{background:#26363D;color:#BCCBD2;border-color:#46606B}
+body.night .s-day{border-color:#2F5F45}body.night .s-day h2{background:#1B3B2A;color:#92E0B0}
+body.night .s-wx{border-color:#2E5775}body.night .s-wx h2{background:#172F42;color:#9CCBEB}
+body.night .s-td{border-color:#7A3641}body.night .s-td h2{background:#3F1D26;color:#FF9DAA}
+body.night .s-sg{border-color:#6E5A22}body.night .s-sg h2{background:#3B3012;color:#F2CE79}
+body.night .s-mail{border-color:#3F545E}body.night .s-mail h2{background:#212F36;color:#B3C6D0}
+body.night .s-gap{border-color:#5E5238}body.night .s-gap h2{background:#33291A;color:#D9C79F}
 </style>
 </head>
 <body>
@@ -160,7 +190,11 @@ var WX_URL='https://api.open-meteo.com/v1/forecast?latitude=41.9&longitude=12.5&
 var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 var GGS=['dom','lun','mar','mer','gio','ven','sab'];
 var MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-var TAGS={cal:['Confermato','ok'],routine:['Routine','rt'],sugg:['Suggerimento','sg'],check:['Da verificare','ck'],mine:['Aggiunto da voi','ok']};
+var TAGS={cal:['\u2713 Confermato','ok'],routine:['Routine','rt'],sugg:['Suggerimento','sg'],check:['? Da verificare','ck'],mine:['Aggiunto da voi','ok']};
+var ORD=['jes','pf','ame','mar','ces','car','all'];
+var PNAME={jes:'Jessica',pf:'Pier Francesco',ame:'Amelia',mar:'Nonna Margherita',ces:'Nonno Cesare',car:'Nonna Carla',all:'Tutti'};
+var PSHORT={jes:'Jessica',pf:'Pier Francesco',ame:'Amelia',mar:'Margherita',ces:'Cesare',car:'Carla'};
+var PRE={jes:/jessica/,pf:/pier ?francesco|\bpier\b/,ame:/amelia/,mar:/margherita/,ces:/cesare/,car:/\bcarla\b/};
 var COND={clear:'Sereno',partly:'Poco nuvoloso',cloudy:'Nuvoloso',fog:'Nebbia',drizzle:'Pioggia debole',rain:'Pioggia',snow:'Neve',storm:'Temporale'};
 var D=null, WX={}, WXNOW=null, sel=null, lastTouch=0, loadedAt=0;
 
@@ -173,6 +207,33 @@ function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function diffDays(a,b){return Math.round((toDate(a)-toDate(b))/86400000)}
 function hm(d){return pad(d.getHours())+':'+pad(d.getMinutes())}
 function msg(t){$('app').innerHTML='<p class="msg">'+esc(t)+'</p>'}
+/* ---------- persone e colori ---------- */
+function whoList(w){
+  var s=String(w==null?'':w).toLowerCase(),has={},out=[],i,k;
+  if(!s)return out;
+  for(k in PRE){if(PRE.hasOwnProperty(k)&&PRE[k].test(s))has[k]=1}
+  if(/entrambi|genitori/.test(s)){has.jes=1;has.pf=1}
+  for(i=0;i<6;i++){if(has[ORD[i]])out.push(ORD[i])}
+  if(!out.length&&/\btutti\b|famiglia/.test(s))out.push('all');
+  return out;
+}
+function chips(w,needWho){
+  var l=whoList(w),h='',i;
+  for(i=0;i<l.length;i++)h+='<span class="pc '+l[i]+'">'+esc(PNAME[l[i]])+'</span>';
+  if(!l.length){if(w)h='<span class="pc na">'+esc(w)+'</span>';else if(needWho)h='<span class="pc na">Da assegnare</span>'}
+  return h;
+}
+function bars(w){
+  var l=whoList(w),h='<span class="bars">',i;
+  if(!l.length)h+='<i class="bar"></i>';
+  for(i=0;i<l.length&&i<3;i++)h+='<i class="bar '+l[i]+'"></i>';
+  return h+'</span>';
+}
+function legend(){
+  var h='',i;
+  for(i=0;i<6;i++)h+='<span class="lg"><span class="dot '+ORD[i]+'"></span>'+esc(PSHORT[ORD[i]])+'</span>';
+  return h;
+}
 
 /* ---------- chiave ---------- */
 function getKey(){
@@ -264,14 +325,22 @@ function evHtml(e,i,isToday,now){
     var p=e.t.split(':'),m=(+p[0])*60+(+p[1])+60,endT=e.end||(pad(Math.floor(m/60))+':'+pad(m%60));
     if(endT<=now)cls+=' past';else if(e.t<=now)cls+=' now';
   }
-  return '<li class="'+cls+'"><span class="time">'+esc(time)+'</span><strong>'+esc(e.title)+'</strong>'+
+  return '<li class="'+cls+'">'+bars(e.who)+'<span class="time">'+esc(time)+'</span><strong>'+esc(e.title)+'</strong>'+
     (e.note?'<span class="meta">'+esc(e.note)+'</span>':'')+
-    '<div><span class="tag '+tg[1]+'">'+tg[0]+'</span>'+(e.who?'<span class="who">'+esc(e.who)+'</span>':'')+'</div></li>';
+    '<div>'+chips(e.who,false)+'<span class="tag '+tg[1]+'">'+tg[0]+'</span></div></li>';
 }
-function itemHtml(text,kind,who,i,done){
-  var tg=TAGS[kind];
-  return '<li class="item'+(i===0?' first':'')+(done?' done':'')+'"><span class="t">'+esc(text)+'</span><br>'+
-    (tg?'<span class="tag '+tg[1]+'">'+tg[0]+'</span>':'')+(who?'<span class="who">'+esc(who)+'</span>':'')+'</li>';
+function itemHtml(text,kind,who,i,done,mode){
+  var tg=TAGS[kind],plain=!mode;
+  return '<li class="item'+(i===0?' first':'')+(done?' done':'')+(plain?' nb':'')+'">'+(plain?'':bars(who))+'<span class="t">'+esc(text)+'</span><br>'+
+    chips(who,mode==='task')+(tg?'<span class="tag '+tg[1]+'">'+tg[0]+'</span>':'')+'</li>';
+}
+function dayDots(k){
+  var d=D.days[k]||{},src=(d.ev||[]).concat(d.td||[]),seen={},h='',n=0,i,j,l;
+  for(i=0;i<src.length;i++){l=whoList(src[i].who);for(j=0;j<l.length;j++)seen[l[j]]=1}
+  for(i=0;i<ORD.length&&n<4;i++){if(seen[ORD[i]]){h+='<span class="dot '+ORD[i]+'"></span>';n++}}
+  if(!n&&(d.ev||[]).length)h+='<span class="dot"></span>';
+  if(hasCheck(k))h+='<span class="dot ck"></span>';
+  return h;
 }
 function wxHtml(k){
   var h='',n=0,i,d,kk,w;
@@ -299,9 +368,8 @@ function render(){
     '<div class="clock"><div class="hh">'+hm(now)+'</div><div class="wxnow">'+(WXNOW?esc('Roma '+Math.round(WXNOW.t)+'° · '+(COND[WXNOW.c]||'')):'')+'</div></div></div>';
   h+='<div class="days">';
   for(i=0;i<keys.length&&i<12;i++){
-    var k=keys[i],kd=toDate(k),evs=D.days[k].ev||[];
-    h+='<span class="day'+(k===today?' today':'')+(k===sel?' sel':'')+'" data-day="'+k+'"><div class="wd">'+GGS[kd.getDay()]+'</div><div class="n">'+kd.getDate()+'</div><div class="dots">'+
-      (evs.length?'<span class="dot"></span>':'')+(hasCheck(k)?'<span class="dot ck"></span>':'')+'</div></span>';
+    var k=keys[i],kd=toDate(k);
+    h+='<span class="day'+(k===today?' today':'')+(k===sel?' sel':'')+'" data-day="'+k+'"><div class="wd">'+GGS[kd.getDay()]+'</div><div class="n">'+kd.getDate()+'</div><div class="dots">'+dayDots(k)+'</div></span>';
   }
   h+='</div>';
   var ageMin=D.generated_ms?Math.round((now.getTime()-D.generated_ms)/60000):0;
@@ -310,25 +378,25 @@ function render(){
   if(d.head)h+='<div class="head">'+esc(d.head)+'</div>';
   var ev=evList(sel), nowS=hm(now), L='';
   for(i=0;i<ev.length;i++)L+=evHtml(ev[i],i,sel===today,nowS);
-  var left='<div class="card"><h2>Giornata</h2><ul>'+(L||'<li class="empty">Niente in calendario per questo giorno.</li>')+'</ul></div>';
-  var right='<div class="card"><h2>Meteo Roma</h2>'+wxHtml(sel)+'</div>';
+  var left='<div class="card s-day"><h2>Giornata</h2><ul>'+(L||'<li class="empty">Niente in calendario per questo giorno.</li>')+'</ul></div>';
+  var right='<div class="card s-wx"><h2>Meteo Roma</h2>'+wxHtml(sel)+'</div>';
   var td=d.td||[], late=(sel===today&&D.pending)?D.pending:[], T='';
-  if(late.length){T+='<p class="group">In sospeso</p><ul>';for(i=0;i<late.length;i++)T+=itemHtml(late[i].text,late[i].kind,late[i].who,i,late[i].done);T+='</ul>'}
-  if(td.length){if(late.length)T+='<p class="group">'+esc(cap(GG[sd.getDay()]))+'</p>';T+='<ul>';for(i=0;i<td.length;i++)T+=itemHtml(td[i].text,td[i].kind,td[i].who,i,td[i].done);T+='</ul>'}
-  right+='<div class="card"><h2>Da fare</h2>'+(T||'<p class="empty">Niente in lista.</p>')+'</div>';
+  if(late.length){T+='<p class="group">In sospeso</p><ul>';for(i=0;i<late.length;i++)T+=itemHtml(late[i].text,late[i].kind,late[i].who,i,late[i].done,'task');T+='</ul>'}
+  if(td.length){if(late.length)T+='<p class="group">'+esc(cap(GG[sd.getDay()]))+'</p>';T+='<ul>';for(i=0;i<td.length;i++)T+=itemHtml(td[i].text,td[i].kind,td[i].who,i,td[i].done,'task');T+='</ul>'}
+  right+='<div class="card s-td"><h2>Da fare</h2>'+(T||'<p class="empty">Niente in lista.</p>')+'</div>';
   var sg=d.sg||[], S='';
-  for(i=0;i<sg.length;i++)S+=itemHtml(sg[i].text,sg[i].kind,sg[i].who,i,false);
-  if(S)right+='<div class="card"><h2>Suggerimenti</h2><ul>'+S+'</ul></div>';
+  for(i=0;i<sg.length;i++)S+=itemHtml(sg[i].text,sg[i].kind,sg[i].who,i,false,'sugg');
+  if(S)right+='<div class="card s-sg"><h2>Suggerimenti</h2><ul>'+S+'</ul></div>';
   if(sel===today){
     var ml=D.mail||[],gp=D.gaps||[],M='',G='';
     for(i=0;i<ml.length;i++)M+=itemHtml(ml[i],null,null,i,false);
     for(i=0;i<gp.length;i++)G+=itemHtml(gp[i],null,null,i,false);
-    if(M)left+='<div class="card"><h2>Dalle mail</h2><ul>'+M+'</ul></div>';
-    if(G)left+='<div class="card"><h2>Cosa mi manca</h2><ul>'+G+'</ul></div>';
+    if(M)left+='<div class="card s-mail"><h2>Dalle mail</h2><ul>'+M+'</ul></div>';
+    if(G)left+='<div class="card s-gap"><h2>Cosa mi manca</h2><ul>'+G+'</ul></div>';
   }
   h+='<div class="cols" id="cols"><div class="col colL">'+left+'</div><div class="col colR">'+right+'</div></div>';
   var gen=D.generated_ms?new Date(D.generated_ms):null;
-  h+='<p class="foot">'+(gen&&!isNaN(gen.getTime())?'Aggiornato '+(key(gen)===today?'oggi':'il '+gen.getDate()+' '+MM[gen.getMonth()])+' alle '+hm(gen):'')+'</p>';
+  h+='<p class="foot"><span class="leg">'+legend()+'</span>'+(gen&&!isNaN(gen.getTime())?'Aggiornato '+(key(gen)===today?'oggi':'il '+gen.getDate()+' '+MM[gen.getMonth()])+' alle '+hm(gen):'')+'</p>';
   var app=$('app'), sc=[], cs=app.getElementsByClassName('col');
   for(i=0;i<cs.length;i++)sc.push(cs[i].scrollTop);
   app.innerHTML=h;
