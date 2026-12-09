@@ -204,7 +204,7 @@ function loadData(first){
   if(!k){msg('Manca la chiave. Apri il link completo che ti ha dato l’assistente, poi aggiungilo alla schermata Home.');return}
   get(DATA_URL+'?t='+(new Date()).getTime(),function(o){
     var d;
-    try{d=decrypt(o,k)}catch(e){if(first)msg('Non riesco a leggere i dati: la chiave nel link non è corretta.');return}
+    try{d=decrypt(o,k)}catch(e){if(first)msg('Non riesco a leggere i dati: la chiave nel link non è corretta. (Chiave di '+k.length+' caratteri, inizia con '+k.slice(0,4)+' e finisce con '+k.slice(-4)+'. Dettaglio: '+(e&&e.message?e.message:e)+')');return}
     D=d;loadedAt=(new Date()).getTime();
     if(D.weather&&!WXNOW){WX=D.weather}
     if(!sel||!D.days[sel])sel=null;
