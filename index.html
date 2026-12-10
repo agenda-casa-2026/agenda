@@ -25,6 +25,10 @@ h1{font-size:34px;line-height:1.15;font-weight:500;color:#1F5C3F;white-space:now
 .days{height:64px;white-space:nowrap;overflow:hidden;margin:6px 0 10px}
 .day{cursor:pointer;display:inline-block;vertical-align:top;width:72px;height:60px;margin-right:8px;border:1px solid #D5DFD3;background:#fff;border-radius:12px;text-align:center;padding-top:6px;position:relative}
 .day .wd{font-size:12px;color:#5A6C61;text-transform:uppercase;letter-spacing:.06em}
+.day.refresh{float:right;margin-right:0;margin-left:8px;width:84px;border-color:#1F5C3F;color:#1F5C3F}
+.day.refresh .n{font-size:24px}
+.day.refresh.busy{opacity:.5}
+body.night .day.refresh{border-color:#86D6A6;color:#86D6A6}
 .day .n{font-size:22px;font-weight:500;line-height:1.2}
 .day .dots{position:absolute;left:0;right:0;bottom:4px;height:8px;line-height:8px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#9AA89F;margin:0 1px;vertical-align:top}
@@ -382,7 +386,7 @@ function render(){
   var sd=toDate(sel), d=D.days[sel]||{};
   var h='<div class="top"><p class="rel">'+esc(rel)+'</p><h1>'+esc(cap(GG[sd.getDay()])+' '+sd.getDate()+' '+MM[sd.getMonth()])+'</h1>'+
     '<div class="clock"><div class="hh">'+hm(now)+'</div><div class="wxnow">'+(WXNOW?esc('Roma '+Math.round(WXNOW.t)+'° · '+(COND[WXNOW.c]||'')):'')+'</div></div></div>';
-  h+='<div class="days">';
+  h+='<div class="days"><span class="day refresh" data-refresh="1"><div class="n">\u21bb</div><div class="wd">Aggiorna</div></span>';
   for(i=0;i<keys.length&&i<12;i++){
     var k=keys[i],kd=toDate(k);
     h+='<span class="day'+(k===today?' today':'')+(k===sel?' sel':'')+'" data-day="'+k+'"><div class="wd">'+GGS[kd.getDay()]+'</div><div class="n">'+kd.getDate()+'</div><div class="dots">'+dayDots(k)+'</div></span>';
@@ -431,6 +435,7 @@ function size(){
 document.addEventListener('click',function(e){
   var t=e.target;
   while(t&&t!==document.body){
+    if(t.getAttribute&&t.getAttribute('data-refresh')){t.className+=' busy';setTimeout(function(){location.reload()},50);return}
     if(t.getAttribute&&t.getAttribute('data-sent')){sentSet(t.getAttribute('data-sent'));lastTouch=(new Date()).getTime();setTimeout(render,1500);return}
     if(t.getAttribute&&t.getAttribute('data-day')){sel=t.getAttribute('data-day');lastTouch=(new Date()).getTime();render();return}
     t=t.parentNode;
