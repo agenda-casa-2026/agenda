@@ -84,6 +84,10 @@ h2{font-size:17px;font-weight:bold;margin:-12px -16px 8px;padding:7px 16px}
 .wxd .rain{display:block;font-size:12px;color:#5A6C61;white-space:nowrap}
 .foot{position:fixed;left:16px;right:16px;bottom:4px;height:16px;line-height:16px;font-size:12px;color:#5A6C61;text-align:right}
 .leg{float:left;text-align:left}.lg{display:inline-block;margin-right:12px}.lg .dot{margin:0 4px 0 0;vertical-align:-1px}
+.act{display:inline-block;font-size:14px;font-weight:bold;padding:4px 12px;margin:6px 6px 0 0;border-radius:10px;border:1px solid #1F5C3F;color:#1F5C3F;background:#fff;text-decoration:none;white-space:nowrap}
+.act.main{background:#1F5C3F;color:#fff;margin-top:10px}
+.sent{display:inline-block;font-size:13px;font-style:italic;color:#5A6C61;margin:6px 6px 0 0}
+body.night .act{background:#16251C;border-color:#86D6A6;color:#86D6A6}body.night .act.main{background:#86D6A6;color:#07210F}body.night .sent{color:#8FA597}
 .msg{padding:60px 40px;font-size:22px;text-align:center;color:#5A6C61}
 /* notte */
 body.night{background:#0E1913;color:#C9D6CC}
@@ -196,10 +200,17 @@ var PNAME={jes:'Jessica',pf:'Pier Francesco',ame:'Amelia',mar:'Nonna Margherita'
 var PSHORT={jes:'Jessica',pf:'Pier Francesco',ame:'Amelia',mar:'Margherita',ces:'Cesare',car:'Carla'};
 var PRE={jes:/jessica/,pf:/pier ?francesco|\bpier\b/,ame:/amelia/,mar:/margherita/,ces:/cesare/,car:/\bcarla\b/};
 var COND={clear:'Sereno',partly:'Poco nuvoloso',cloudy:'Nuvoloso',fog:'Nebbia',drizzle:'Pioggia debole',rain:'Pioggia',snow:'Neve',storm:'Temporale'};
-var D=null, WX={}, WXNOW=null, sel=null, lastTouch=0, loadedAt=0;
+var D=null, WX={}, WXNOW=null, sel=null, lastTouch=0, loadedAt=0, SENT={};
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* ---------- messaggi a Margot via mail (indirizzo dentro i dati cifrati) ---------- */
+function canMail(){return !!(D&&typeof D.mailto==='string'&&/^[^\s@<>"]+@[^\s@<>"]+$/.test(D.mailto))}
+function mailHref(subj,body){return 'mailto:'+D.mailto+'?subject='+encodeURIComponent('[Agenda] '+subj)+'&body='+encodeURIComponent(body)}
+function sentGet(){var o={};try{o=JSON.parse(localStorage.getItem('agenda_sent')||'{}')||{}}catch(e){o={}}var n=(new Date()).getTime(),k,r={};for(k in o){if(o.hasOwnProperty(k)&&n-o[k]<8*3600000)r[k]=o[k]}return r}
+function sentSet(id){var o=sentGet();o[id]=(new Date()).getTime();try{localStorage.setItem('agenda_sent',JSON.stringify(o))}catch(e){}}
+function doneLink(id,text){return '<a class="act" data-sent="'+esc(id)+'" href="'+esc(mailHref('Fatto: '+text,'Fatto: '+text+'\n\nid: '+id+'\n\n(Inviato dall\u2019agenda dell\u2019iPad. Margot lo segna come fatto al prossimo aggiornamento.)'))+'">\u2713 Fatto</a>'}
+function replyLink(text){return '<a class="act" href="'+esc(mailHref('Risposta: '+text,'Domanda: '+text+'\n\nRisposta: '))+'">Rispondi</a>'}
 function pad(n){return (n<10?'0':'')+n}
 function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function toDate(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2],12,0,0)}
@@ -329,10 +340,14 @@ function evHtml(e,i,isToday,now){
     (e.note?'<span class="meta">'+esc(e.note)+'</span>':'')+
     '<div>'+chips(e.who,false)+'<span class="tag '+tg[1]+'">'+tg[0]+'</span></div></li>';
 }
-function itemHtml(text,kind,who,i,done,mode){
-  var tg=TAGS[kind],plain=!mode;
+function itemHtml(text,kind,who,i,done,mode,id){
+  var tg=TAGS[kind],plain=!mode||mode==='gap',act='';
+  if(canMail()){
+    if(mode==='task'&&id&&!done){act=SENT[id]?'<span class="sent">Segnato: arriva al prossimo aggiornamento</span>':doneLink(id,text)}
+    if(mode==='gap')act=replyLink(text);
+  }
   return '<li class="item'+(i===0?' first':'')+(done?' done':'')+(plain?' nb':'')+'">'+(plain?'':bars(who))+'<span class="t">'+esc(text)+'</span><br>'+
-    chips(who,mode==='task')+(tg?'<span class="tag '+tg[1]+'">'+tg[0]+'</span>':'')+'</li>';
+    (plain?'':chips(who,mode==='task'))+(tg?'<span class="tag '+tg[1]+'">'+tg[0]+'</span>':'')+act+'</li>';
 }
 function dayDots(k){
   var d=D.days[k]||{},src=(d.ev||[]).concat(d.td||[]),seen={},h='',n=0,i,j,l;
@@ -356,6 +371,7 @@ function wxHtml(k){
 }
 function render(){
   if(!D)return;
+  SENT=sentGet();
   var now=new Date(), today=key(now), keys=dayKeys(), i;
   if(!sel||!D.days[sel]||(now.getTime()-lastTouch>120000)){sel=D.days[today]?today:(today>keys[keys.length-1]?keys[keys.length-1]:keys[0])}
   var night=(now.getHours()>=22||now.getHours()<6)||(now.getHours()===21&&now.getMinutes()>=30)||(now.getHours()===6&&now.getMinutes()<30);
@@ -381,16 +397,16 @@ function render(){
   var left='<div class="card s-day"><h2>Giornata</h2><ul>'+(L||'<li class="empty">Niente in calendario per questo giorno.</li>')+'</ul></div>';
   var right='<div class="card s-wx"><h2>Meteo Roma</h2>'+wxHtml(sel)+'</div>';
   var td=d.td||[], late=(sel===today&&D.pending)?D.pending:[], T='';
-  if(late.length){T+='<p class="group">In sospeso</p><ul>';for(i=0;i<late.length;i++)T+=itemHtml(late[i].text,late[i].kind,late[i].who,i,late[i].done,'task');T+='</ul>'}
-  if(td.length){if(late.length)T+='<p class="group">'+esc(cap(GG[sd.getDay()]))+'</p>';T+='<ul>';for(i=0;i<td.length;i++)T+=itemHtml(td[i].text,td[i].kind,td[i].who,i,td[i].done,'task');T+='</ul>'}
-  right+='<div class="card s-td"><h2>Da fare</h2>'+(T||'<p class="empty">Niente in lista.</p>')+'</div>';
+  if(late.length){T+='<p class="group">In sospeso</p><ul>';for(i=0;i<late.length;i++)T+=itemHtml(late[i].text,late[i].kind,late[i].who,i,late[i].done,'task',late[i].id);T+='</ul>'}
+  if(td.length){if(late.length)T+='<p class="group">'+esc(cap(GG[sd.getDay()]))+'</p>';T+='<ul>';for(i=0;i<td.length;i++)T+=itemHtml(td[i].text,td[i].kind,td[i].who,i,td[i].done,'task',td[i].id);T+='</ul>'}
+  right+='<div class="card s-td"><h2>Da fare</h2>'+(T||'<p class="empty">Niente in lista.</p>')+(canMail()?'<a class="act main" href="'+esc(mailHref('Messaggio',(sel!==today?'Per '+GG[sd.getDay()]+' '+sd.getDate()+' '+MM[sd.getMonth()]+':\n\n':'')))+'">\u2709 Scrivi a Margot</a>':'')+'</div>';
   var sg=d.sg||[], S='';
   for(i=0;i<sg.length;i++)S+=itemHtml(sg[i].text,sg[i].kind,sg[i].who,i,false,'sugg');
   if(S)right+='<div class="card s-sg"><h2>Suggerimenti</h2><ul>'+S+'</ul></div>';
   if(sel===today){
     var ml=D.mail||[],gp=D.gaps||[],M='',G='';
     for(i=0;i<ml.length;i++)M+=itemHtml(ml[i],null,null,i,false);
-    for(i=0;i<gp.length;i++)G+=itemHtml(gp[i],null,null,i,false);
+    for(i=0;i<gp.length;i++)G+=itemHtml(gp[i],null,null,i,false,'gap');
     if(M)left+='<div class="card s-mail"><h2>Dalle mail</h2><ul>'+M+'</ul></div>';
     if(G)left+='<div class="card s-gap"><h2>Cosa mi manca</h2><ul>'+G+'</ul></div>';
   }
@@ -415,6 +431,7 @@ function size(){
 document.addEventListener('click',function(e){
   var t=e.target;
   while(t&&t!==document.body){
+    if(t.getAttribute&&t.getAttribute('data-sent')){sentSet(t.getAttribute('data-sent'));lastTouch=(new Date()).getTime();setTimeout(render,1500);return}
     if(t.getAttribute&&t.getAttribute('data-day')){sel=t.getAttribute('data-day');lastTouch=(new Date()).getTime();render();return}
     t=t.parentNode;
   }
